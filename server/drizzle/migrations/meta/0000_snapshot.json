@@ -1,0 +1,2777 @@
+{
+  "id": "5449dda2-107f-4521-9830-3dbcbbabe140",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.admins": {
+      "name": "admins",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "username": {
+          "name": "username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'admin'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "admins_username_unique": {
+          "name": "admins_username_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "username"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.brand_settings": {
+      "name": "brand_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "brand_name": {
+          "name": "brand_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "brand_subtext": {
+          "name": "brand_subtext",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "brand_tagline": {
+          "name": "brand_tagline",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "logo_url": {
+          "name": "logo_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "nav_links": {
+          "name": "nav_links",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nav_cta_label": {
+          "name": "nav_cta_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nav_cta_href": {
+          "name": "nav_cta_href",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_description": {
+          "name": "footer_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_copyright": {
+          "name": "footer_copyright",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_tagline": {
+          "name": "footer_tagline",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "social_links": {
+          "name": "social_links",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.countries": {
+      "name": "countries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "flag_code": {
+          "name": "flag_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.home_settings": {
+      "name": "home_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "hero_eyebrow": {
+          "name": "hero_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_title_line1": {
+          "name": "hero_title_line1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_title_line2": {
+          "name": "hero_title_line2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_title_gradient": {
+          "name": "hero_title_gradient",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_subtitle_before": {
+          "name": "hero_subtitle_before",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_highlight1": {
+          "name": "hero_highlight1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_subtitle_mid": {
+          "name": "hero_subtitle_mid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_highlight2": {
+          "name": "hero_highlight2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_subtitle_after": {
+          "name": "hero_subtitle_after",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_cta_label": {
+          "name": "hero_cta_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_cta_href": {
+          "name": "hero_cta_href",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_bg_video_url": {
+          "name": "hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_bg_poster_url": {
+          "name": "hero_bg_poster_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "hero_bottom_stat1": {
+          "name": "hero_bottom_stat1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_bottom_stat2": {
+          "name": "hero_bottom_stat2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_badge_text": {
+          "name": "hero_badge_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_eyebrow": {
+          "name": "about_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_title": {
+          "name": "about_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_title_highlight": {
+          "name": "about_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_para1": {
+          "name": "about_para1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_para2": {
+          "name": "about_para2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_cta_label": {
+          "name": "about_cta_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_cta_href": {
+          "name": "about_cta_href",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_features": {
+          "name": "about_features",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_card_footer_title": {
+          "name": "about_card_footer_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_card_footer_subtitle": {
+          "name": "about_card_footer_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "why_eyebrow": {
+          "name": "why_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "why_title": {
+          "name": "why_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "why_title_highlight": {
+          "name": "why_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_eyebrow": {
+          "name": "services_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_title": {
+          "name": "services_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_title_highlight": {
+          "name": "services_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_subtitle": {
+          "name": "services_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stats_eyebrow": {
+          "name": "stats_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stats_title": {
+          "name": "stats_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stats_title_highlight": {
+          "name": "stats_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "global_title": {
+          "name": "global_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "global_title_highlight": {
+          "name": "global_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "global_subtitle": {
+          "name": "global_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partners_eyebrow": {
+          "name": "partners_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partners_title": {
+          "name": "partners_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partners_subtitle": {
+          "name": "partners_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "support_eyebrow": {
+          "name": "support_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "support_title": {
+          "name": "support_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "support_hexagons": {
+          "name": "support_hexagons",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "analytics_title": {
+          "name": "analytics_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "analytics_title_highlight": {
+          "name": "analytics_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "analytics_subtitle": {
+          "name": "analytics_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_visitors": {
+          "name": "total_visitors",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "testimonials_eyebrow": {
+          "name": "testimonials_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "testimonials_title": {
+          "name": "testimonials_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "testimonials_title_highlight": {
+          "name": "testimonials_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consult_badge": {
+          "name": "consult_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consult_title": {
+          "name": "consult_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consult_title_highlight": {
+          "name": "consult_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consult_subtitle": {
+          "name": "consult_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consult_side_text": {
+          "name": "consult_side_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.partners": {
+      "name": "partners",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "logo_url": {
+          "name": "logo_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "website_url": {
+          "name": "website_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'#'"
+        },
+        "row_group": {
+          "name": "row_group",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.stats": {
+      "name": "stats",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.testimonials": {
+      "name": "testimonials",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "quote": {
+          "name": "quote",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_name": {
+          "name": "author_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_role": {
+          "name": "author_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "initials": {
+          "name": "initials",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rating": {
+          "name": "rating",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 5
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.visitor_regions": {
+      "name": "visitor_regions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "region": {
+          "name": "region",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "visitors_count": {
+          "name": "visitors_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "percentage": {
+          "name": "percentage",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'#ec4899'"
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.why_choose_items": {
+      "name": "why_choose_items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "number_label": {
+          "name": "number_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.about_settings": {
+      "name": "about_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "about_hero_bg_video_url": {
+          "name": "about_hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "about_hero_eyebrow": {
+          "name": "about_hero_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_hero_title_line1": {
+          "name": "about_hero_title_line1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_hero_title_gradient": {
+          "name": "about_hero_title_gradient",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_hero_title_line2": {
+          "name": "about_hero_title_line2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_hero_description": {
+          "name": "about_hero_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_hero_pills": {
+          "name": "about_hero_pills",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_hero_cta_label": {
+          "name": "about_hero_cta_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_transform_eyebrow": {
+          "name": "about_transform_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_transform_title": {
+          "name": "about_transform_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_transform_title_highlight": {
+          "name": "about_transform_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_transform_para1": {
+          "name": "about_transform_para1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_transform_para2": {
+          "name": "about_transform_para2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_transform_pills": {
+          "name": "about_transform_pills",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_cta_title": {
+          "name": "about_cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_cta_subtitle": {
+          "name": "about_cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "about_cta_button_label": {
+          "name": "about_cta_button_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.services": {
+      "name": "services",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'Professional IT Service — Taruna Technology'"
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "offers": {
+          "name": "offers",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'purple'"
+        },
+        "link": {
+          "name": "link",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'#consultation'"
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.services_settings": {
+      "name": "services_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "services_hero_bg_video_url": {
+          "name": "services_hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "services_hero_badge": {
+          "name": "services_hero_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_hero_title": {
+          "name": "services_hero_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_hero_title_highlight": {
+          "name": "services_hero_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_hero_description": {
+          "name": "services_hero_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_hero_subnote": {
+          "name": "services_hero_subnote",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_stat1_value": {
+          "name": "services_perf_stat1_value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_stat1_label": {
+          "name": "services_perf_stat1_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_stat1_sub": {
+          "name": "services_perf_stat1_sub",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_stat2_value": {
+          "name": "services_perf_stat2_value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_stat2_label": {
+          "name": "services_perf_stat2_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_stat2_sub": {
+          "name": "services_perf_stat2_sub",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_perf_roi": {
+          "name": "services_perf_roi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_process_badge": {
+          "name": "services_process_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_process_title": {
+          "name": "services_process_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_process_title_highlight": {
+          "name": "services_process_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_process_subtitle": {
+          "name": "services_process_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_process_steps": {
+          "name": "services_process_steps",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_cta_title": {
+          "name": "services_cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_cta_subtitle": {
+          "name": "services_cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_cta_button_label": {
+          "name": "services_cta_button_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.products": {
+      "name": "products",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "badge": {
+          "name": "badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'LayoutGrid'"
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'purple'"
+        },
+        "features": {
+          "name": "features",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.products_settings": {
+      "name": "products_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "products_hero_bg_video_url": {
+          "name": "products_hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "products_hero_badge": {
+          "name": "products_hero_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_hero_title": {
+          "name": "products_hero_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_hero_title_highlight": {
+          "name": "products_hero_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_hero_description": {
+          "name": "products_hero_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_section_eyebrow": {
+          "name": "products_section_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_section_title": {
+          "name": "products_section_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_section_title_highlight": {
+          "name": "products_section_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_cta_title": {
+          "name": "products_cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "products_cta_subtitle": {
+          "name": "products_cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.courses": {
+      "name": "courses",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "badge": {
+          "name": "badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duration": {
+          "name": "duration",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'3 Months'"
+        },
+        "level": {
+          "name": "level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Beginner Friendly'"
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Code2'"
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'purple'"
+        },
+        "tags": {
+          "name": "tags",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "details": {
+          "name": "details",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.education_settings": {
+      "name": "education_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "edu_hero_bg_video_url": {
+          "name": "edu_hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "edu_hero_badge": {
+          "name": "edu_hero_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_hero_title_line1": {
+          "name": "edu_hero_title_line1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_hero_title_gradient": {
+          "name": "edu_hero_title_gradient",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_hero_title_line2": {
+          "name": "edu_hero_title_line2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_hero_description": {
+          "name": "edu_hero_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_hero_subnote": {
+          "name": "edu_hero_subnote",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_section_badge": {
+          "name": "edu_section_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_section_title": {
+          "name": "edu_section_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_section_title_highlight": {
+          "name": "edu_section_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_section_subtitle": {
+          "name": "edu_section_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_cta_badge": {
+          "name": "edu_cta_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_cta_title": {
+          "name": "edu_cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edu_cta_subtitle": {
+          "name": "edu_cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.contact_settings": {
+      "name": "contact_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "consult_phone": {
+          "name": "consult_phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consult_email": {
+          "name": "consult_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_india_address": {
+          "name": "footer_india_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_india_phone": {
+          "name": "footer_india_phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_usa_address": {
+          "name": "footer_usa_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "footer_usa_phone": {
+          "name": "footer_usa_phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contact_map_embed_url": {
+          "name": "contact_map_embed_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contact_map_link_url": {
+          "name": "contact_map_link_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contact_office_hours": {
+          "name": "contact_office_hours",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "terms_of_service": {
+          "name": "terms_of_service",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "privacy_policy": {
+          "name": "privacy_policy",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.consultations": {
+      "name": "consultations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "service": {
+          "name": "service",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "message": {
+          "name": "message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.demo_requests": {
+      "name": "demo_requests",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "product_name": {
+          "name": "product_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_name": {
+          "name": "company_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "message": {
+          "name": "message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.blog_posts": {
+      "name": "blog_posts",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "excerpt": {
+          "name": "excerpt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cover_image_url": {
+          "name": "cover_image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Engineering'"
+        },
+        "tags": {
+          "name": "tags",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "author_name": {
+          "name": "author_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Taruna Editorial'"
+        },
+        "author_role": {
+          "name": "author_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Engineering Team'"
+        },
+        "read_time": {
+          "name": "read_time",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'5 min read'"
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'2026-12-01'"
+        },
+        "is_featured": {
+          "name": "is_featured",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "is_published": {
+          "name": "is_published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'purple'"
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "blog_posts_slug_unique": {
+          "name": "blog_posts_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.blog_settings": {
+      "name": "blog_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "blog_hero_bg_video_url": {
+          "name": "blog_hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "blog_hero_badge": {
+          "name": "blog_hero_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_hero_title": {
+          "name": "blog_hero_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_hero_title_highlight": {
+          "name": "blog_hero_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_hero_description": {
+          "name": "blog_hero_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_featured_eyebrow": {
+          "name": "blog_featured_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_section_eyebrow": {
+          "name": "blog_section_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_section_title": {
+          "name": "blog_section_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_section_title_highlight": {
+          "name": "blog_section_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_cta_title": {
+          "name": "blog_cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blog_cta_subtitle": {
+          "name": "blog_cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.projects": {
+      "name": "projects",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "client_name": {
+          "name": "client_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "client_logo_url": {
+          "name": "client_logo_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "cover_image_url": {
+          "name": "cover_image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "industry": {
+          "name": "industry",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Enterprise'"
+        },
+        "summary": {
+          "name": "summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "challenge": {
+          "name": "challenge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "solution": {
+          "name": "solution",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "business_impact": {
+          "name": "business_impact",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "research_notes": {
+          "name": "research_notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "metrics": {
+          "name": "metrics",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "technologies": {
+          "name": "technologies",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "live_url": {
+          "name": "live_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "timeline": {
+          "name": "timeline",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'12 Weeks'"
+        },
+        "color": {
+          "name": "color",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'purple'"
+        },
+        "is_featured": {
+          "name": "is_featured",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "is_published": {
+          "name": "is_published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "seo_title": {
+          "name": "seo_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "seo_description": {
+          "name": "seo_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "projects_slug_unique": {
+          "name": "projects_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.projects_settings": {
+      "name": "projects_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "projects_hero_bg_video_url": {
+          "name": "projects_hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "projects_hero_badge": {
+          "name": "projects_hero_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_hero_title": {
+          "name": "projects_hero_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_hero_title_highlight": {
+          "name": "projects_hero_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_hero_description": {
+          "name": "projects_hero_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_section_eyebrow": {
+          "name": "projects_section_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_section_title": {
+          "name": "projects_section_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_section_title_highlight": {
+          "name": "projects_section_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_cta_title": {
+          "name": "projects_cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "projects_cta_subtitle": {
+          "name": "projects_cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.global_settings": {
+      "name": "global_settings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "hero_bg_video_url": {
+          "name": "hero_bg_video_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "hero_badge": {
+          "name": "hero_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_title_1": {
+          "name": "hero_title_1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_title_highlight": {
+          "name": "hero_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_title_2": {
+          "name": "hero_title_2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_desc_1": {
+          "name": "hero_desc_1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_desc_2": {
+          "name": "hero_desc_2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hero_pills": {
+          "name": "hero_pills",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "presence_eyebrow": {
+          "name": "presence_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presence_title": {
+          "name": "presence_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presence_title_highlight": {
+          "name": "presence_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presence_subtitle": {
+          "name": "presence_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presence_hubs": {
+          "name": "presence_hubs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "services_eyebrow": {
+          "name": "services_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_title": {
+          "name": "services_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_title_highlight": {
+          "name": "services_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "services_subtitle": {
+          "name": "services_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "global_services": {
+          "name": "global_services",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "standards_eyebrow": {
+          "name": "standards_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "standards_title": {
+          "name": "standards_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "standards_title_highlight": {
+          "name": "standards_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "standards_subtitle": {
+          "name": "standards_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "global_standards": {
+          "name": "global_standards",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "impact_eyebrow": {
+          "name": "impact_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "impact_title": {
+          "name": "impact_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "impact_title_highlight": {
+          "name": "impact_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "impact_stats": {
+          "name": "impact_stats",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "partner_eyebrow": {
+          "name": "partner_eyebrow",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partner_title": {
+          "name": "partner_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partner_title_highlight": {
+          "name": "partner_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partner_pillars": {
+          "name": "partner_pillars",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "cta_badge": {
+          "name": "cta_badge",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cta_title": {
+          "name": "cta_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cta_title_highlight": {
+          "name": "cta_title_highlight",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cta_subtitle": {
+          "name": "cta_subtitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cta_pills": {
+          "name": "cta_pills",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.career_applications": {
+      "name": "career_applications",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "job_id": {
+          "name": "job_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "job_title": {
+          "name": "job_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "experience": {
+          "name": "experience",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "portfolio_url": {
+          "name": "portfolio_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "cover_letter": {
+          "name": "cover_letter",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "resume_path": {
+          "name": "resume_path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "resume_original_name": {
+          "name": "resume_original_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "resume_size_bytes": {
+          "name": "resume_size_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "resume_compressed_bytes": {
+          "name": "resume_compressed_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_compressed": {
+          "name": "is_compressed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "reviewed_at": {
+          "name": "reviewed_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resume_expires_at": {
+          "name": "resume_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resume_deleted_at": {
+          "name": "resume_deleted_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.career_jobs": {
+      "name": "career_jobs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "department": {
+          "name": "department",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Engineering'"
+        },
+        "location": {
+          "name": "location",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Vadodara / Hybrid'"
+        },
+        "employment_type": {
+          "name": "employment_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Full-time'"
+        },
+        "experience": {
+          "name": "experience",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'1–3 Years'"
+        },
+        "salary_range": {
+          "name": "salary_range",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "requirements": {
+          "name": "requirements",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "skills": {
+          "name": "skills",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

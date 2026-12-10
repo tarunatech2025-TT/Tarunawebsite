@@ -1,0 +1,46 @@
+import { buildPartialPatch } from '../../../common/utils/patchHelper.js';
+import { globalRepository } from '../repositories/globalRepository.js';
+
+const ALLOWED_KEYS = [
+  'heroBgVideoUrl',
+  'heroBadge',
+  'heroTitle1',
+  'heroTitleHighlight',
+  'heroTitle2',
+  'heroDesc1',
+  'heroDesc2',
+  'heroPills',
+  'presenceEyebrow',
+  'presenceTitle',
+  'presenceTitleHighlight',
+  'presenceSubtitle',
+  'presenceHubs',
+  'servicesEyebrow',
+  'servicesTitle',
+  'servicesTitleHighlight',
+  'servicesSubtitle',
+  'globalServices',
+  'standardsEyebrow',
+  'standardsTitle',
+  'standardsTitleHighlight',
+  'standardsSubtitle',
+  'globalStandards',
+  'impactEyebrow',
+  'impactTitle',
+  'impactTitleHighlight',
+  'impactStats',
+  'partnerEyebrow',
+  'partnerTitle',
+  'partnerTitleHighlight',
+  'partnerPillars',
+  'ctaBadge',
+  'ctaTitle',
+  'ctaTitleHighlight',
+  'ctaSubtitle',
+  'ctaPills',
+];
+
+export const globalService = {
+  getPageData: () => globalRepository.getPageData(),
+  patchSettings: (body) => globalRepository.patchSettings(buildPartialPatch(body, ALLOWED_KEYS)),
+};

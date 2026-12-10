@@ -1,0 +1,43 @@
+import { boolean, integer, jsonb, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+
+export const projectsSettings = pgTable('projects_settings', {
+  id: integer('id').primaryKey().default(1),
+  projectsHeroBgVideoUrl: text('projects_hero_bg_video_url').default(''),
+  projectsHeroBadge: text('projects_hero_badge').notNull(),
+  projectsHeroTitle: text('projects_hero_title').notNull(),
+  projectsHeroTitleHighlight: text('projects_hero_title_highlight').notNull(),
+  projectsHeroDescription: text('projects_hero_description').notNull(),
+  projectsSectionEyebrow: text('projects_section_eyebrow').notNull(),
+  projectsSectionTitle: text('projects_section_title').notNull(),
+  projectsSectionTitleHighlight: text('projects_section_title_highlight').notNull(),
+  projectsCtaTitle: text('projects_cta_title').notNull(),
+  projectsCtaSubtitle: text('projects_cta_subtitle').notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const projects = pgTable('projects', {
+  id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  slug: text('slug').notNull().unique(),
+  clientName: text('client_name').notNull(),
+  clientLogoUrl: text('client_logo_url').default(''),
+  coverImageUrl: text('cover_image_url').default(''),
+  industry: text('industry').notNull().default('Enterprise'),
+  summary: text('summary').notNull(),
+  challenge: text('challenge').notNull(),
+  solution: text('solution').notNull(),
+  businessImpact: text('business_impact').notNull(),
+  researchNotes: text('research_notes').default(''),
+  metrics: jsonb('metrics').notNull().default([]),
+  technologies: jsonb('technologies').notNull().default([]),
+  liveUrl: text('live_url').default(''),
+  timeline: text('timeline').notNull().default('12 Weeks'),
+  color: text('color').notNull().default('purple'),
+  isFeatured: boolean('is_featured').notNull().default(false),
+  isPublished: boolean('is_published').notNull().default(true),
+  sortOrder: integer('sort_order').notNull().default(0),
+  seoTitle: text('seo_title').default(''),
+  seoDescription: text('seo_description').default(''),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});

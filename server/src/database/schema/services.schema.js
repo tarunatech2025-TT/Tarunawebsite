@@ -1,0 +1,40 @@
+import { integer, jsonb, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+
+export const servicesSettings = pgTable('services_settings', {
+  id: integer('id').primaryKey().default(1),
+  servicesHeroBgVideoUrl: text('services_hero_bg_video_url').default(''),
+  servicesHeroBadge: text('services_hero_badge').notNull(),
+  servicesHeroTitle: text('services_hero_title').notNull(),
+  servicesHeroTitleHighlight: text('services_hero_title_highlight').notNull(),
+  servicesHeroDescription: text('services_hero_description').notNull(),
+  servicesHeroSubnote: text('services_hero_subnote').notNull(),
+  servicesPerfStat1Value: text('services_perf_stat1_value').notNull(),
+  servicesPerfStat1Label: text('services_perf_stat1_label').notNull(),
+  servicesPerfStat1Sub: text('services_perf_stat1_sub').notNull(),
+  servicesPerfStat2Value: text('services_perf_stat2_value').notNull(),
+  servicesPerfStat2Label: text('services_perf_stat2_label').notNull(),
+  servicesPerfStat2Sub: text('services_perf_stat2_sub').notNull(),
+  servicesPerfRoi: text('services_perf_roi').notNull(),
+  servicesProcessBadge: text('services_process_badge').notNull(),
+  servicesProcessTitle: text('services_process_title').notNull(),
+  servicesProcessTitleHighlight: text('services_process_title_highlight').notNull(),
+  servicesProcessSubtitle: text('services_process_subtitle').notNull(),
+  servicesProcessSteps: jsonb('services_process_steps').notNull(),
+  servicesCtaTitle: text('services_cta_title').notNull(),
+  servicesCtaSubtitle: text('services_cta_subtitle').notNull(),
+  servicesCtaButtonLabel: text('services_cta_button_label').notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const services = pgTable('services', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').default(''),
+  title: text('title').notNull(),
+  subtitle: text('subtitle').default('Professional IT Service — Taruna Technology'),
+  description: text('description').notNull(),
+  offers: jsonb('offers').notNull().default([]),
+  icon: text('icon').notNull(),
+  color: text('color').notNull().default('purple'),
+  link: text('link').notNull().default('#consultation'),
+  sortOrder: integer('sort_order').notNull().default(0),
+});

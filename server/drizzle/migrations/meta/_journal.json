@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796629608937,
+      "tag": "0000_whole_marauders",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796630071837,
+      "tag": "0001_eminent_silverclaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796640948202,
+      "tag": "0002_broad_pixie",
+      "breakpoints": true
+    }
+  ]
+}

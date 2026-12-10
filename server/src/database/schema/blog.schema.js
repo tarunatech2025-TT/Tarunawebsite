@@ -1,0 +1,41 @@
+import { boolean, integer, jsonb, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+
+export const blogSettings = pgTable('blog_settings', {
+  id: integer('id').primaryKey().default(1),
+  blogHeroBgVideoUrl: text('blog_hero_bg_video_url').default(''),
+  blogHeroBadge: text('blog_hero_badge').notNull(),
+  blogHeroTitle: text('blog_hero_title').notNull(),
+  blogHeroTitleHighlight: text('blog_hero_title_highlight').notNull(),
+  blogHeroDescription: text('blog_hero_description').notNull(),
+  blogFeaturedEyebrow: text('blog_featured_eyebrow').notNull(),
+  blogSectionEyebrow: text('blog_section_eyebrow').notNull(),
+  blogSectionTitle: text('blog_section_title').notNull(),
+  blogSectionTitleHighlight: text('blog_section_title_highlight').notNull(),
+  blogCtaTitle: text('blog_cta_title').notNull(),
+  blogCtaSubtitle: text('blog_cta_subtitle').notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const blogPosts = pgTable('blog_posts', {
+  id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  slug: text('slug').notNull().unique(),
+  excerpt: text('excerpt').notNull(),
+  content: text('content').notNull(),
+  coverImageUrl: text('cover_image_url').default(''),
+  seoTitle: text('seo_title').default(''),
+  seoDescription: text('seo_description').default(''),
+  seoKeywords: text('seo_keywords').default(''),
+  category: text('category').notNull().default('Engineering'),
+  tags: jsonb('tags').notNull().default([]),
+  authorName: text('author_name').notNull().default('Taruna Editorial'),
+  authorRole: text('author_role').notNull().default('Engineering Team'),
+  readTime: text('read_time').notNull().default('5 min read'),
+  publishedAt: text('published_at').notNull().default('2026-12-01'),
+  isFeatured: boolean('is_featured').notNull().default(false),
+  isPublished: boolean('is_published').notNull().default(true),
+  color: text('color').notNull().default('purple'),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
